@@ -2,7 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { useState } from "react";
 import { Bar, BarChart, CartesianGrid, Legend, ResponsiveContainer, Tooltip, XAxis, YAxis, Radar, RadarChart, PolarGrid, PolarAngleAxis } from "recharts";
 import { glossaryFor } from "@/lib/glossary";
-import { BetterBadge } from "./glossary";
+import { BetterBadge } from "@/components/GlossaryBits";
 import { Link } from "@tanstack/react-router";
 import { PREDICTORS, PRED_INFO, ROWS, TRACES, TRACE_INFO, get, qualityScore, bestFor, type Row } from "@/lib/bp-data";
 
