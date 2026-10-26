@@ -39,13 +39,14 @@ fib,tournament,30329,40727,1.3428401859606318,0.7446902546222408,3192,6383,819,1
 
 export const ROWS: Row[] = raw.split("\n").map((l) => {
   const p = l.split(",");
-  const n = p.slice(2).map(Number) as number[] & Record<number, number>;
+  const n = p.slice(2).map(Number);
+  const v = (i: number) => n[i] ?? 0;
   return {
     trace: p[0] as Trace,
     predictor: p[1] as Predictor,
-    instructions: n[0], cycles: n[1], CPI: n[2], IPC: n[3], data_stalls: n[4],
-    struct_stalls: n[5], flush_bubbles: n[6], total_stalls: n[7], flush_events: n[8],
-    raw_hazards: n[9], forwarded: n[10], branches: n[11], mispredicts: n[12], accuracy: n[13],
+    instructions: v(0), cycles: v(1), CPI: v(2), IPC: v(3), data_stalls: v(4),
+    struct_stalls: v(5), flush_bubbles: v(6), total_stalls: v(7), flush_events: v(8),
+    raw_hazards: v(9), forwarded: v(10), branches: v(11), mispredicts: v(12), accuracy: v(13),
   };
 });
 
