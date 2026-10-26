@@ -10,6 +10,6 @@ describe("branch predictor advisor", () => {
   });
   it("tight hardware budget favours cheaper predictors over tournament", () => {
     const r = recommend(classifyProgram("matrix multiply"), 0);
-    expect(r.ranking[0].p).not.toBe("tournament");
+    expect(r.ranking[0]!.p).not.toBe("tournament");
   });
 });

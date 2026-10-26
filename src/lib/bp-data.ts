@@ -39,7 +39,7 @@ fib,tournament,30329,40727,1.3428401859606318,0.7446902546222408,3192,6383,819,1
 
 export const ROWS: Row[] = raw.split("\n").map((l) => {
   const p = l.split(",");
-  const n = p.slice(2).map(Number);
+  const n = p.slice(2).map(Number) as number[] & Record<number, number>;
   return {
     trace: p[0] as Trace,
     predictor: p[1] as Predictor,
