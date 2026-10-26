@@ -12,6 +12,7 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AdvisorRouteImport } from './routes/advisor'
 import { Route as BenchmarksRouteImport } from './routes/benchmarks'
+import { Route as GlossaryRouteImport } from './routes/glossary'
 import { Route as LearnRouteImport } from './routes/learn'
 import { Route as LiveRouteImport } from './routes/live'
 
@@ -30,6 +31,11 @@ const BenchmarksRoute = BenchmarksRouteImport.update({
   path: '/benchmarks',
   getParentRoute: () => rootRouteImport,
 } as any)
+const GlossaryRoute = GlossaryRouteImport.update({
+  id: '/glossary',
+  path: '/glossary',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const LearnRoute = LearnRouteImport.update({
   id: '/learn',
   path: '/learn',
@@ -45,6 +51,7 @@ export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/advisor': typeof AdvisorRoute
   '/benchmarks': typeof BenchmarksRoute
+  '/glossary': typeof GlossaryRoute
   '/learn': typeof LearnRoute
   '/live': typeof LiveRoute
 }
@@ -52,6 +59,7 @@ export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/advisor': typeof AdvisorRoute
   '/benchmarks': typeof BenchmarksRoute
+  '/glossary': typeof GlossaryRoute
   '/learn': typeof LearnRoute
   '/live': typeof LiveRoute
 }
@@ -60,21 +68,30 @@ export interface FileRoutesById {
   '/': typeof IndexRoute
   '/advisor': typeof AdvisorRoute
   '/benchmarks': typeof BenchmarksRoute
+  '/glossary': typeof GlossaryRoute
   '/learn': typeof LearnRoute
   '/live': typeof LiveRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/advisor' | '/benchmarks' | '/learn' | '/live'
+  fullPaths: '/' | '/advisor' | '/benchmarks' | '/glossary' | '/learn' | '/live'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/advisor' | '/benchmarks' | '/learn' | '/live'
-  id: '__root__' | '/' | '/advisor' | '/benchmarks' | '/learn' | '/live'
+  to: '/' | '/advisor' | '/benchmarks' | '/glossary' | '/learn' | '/live'
+  id:
+    | '__root__'
+    | '/'
+    | '/advisor'
+    | '/benchmarks'
+    | '/glossary'
+    | '/learn'
+    | '/live'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AdvisorRoute: typeof AdvisorRoute
   BenchmarksRoute: typeof BenchmarksRoute
+  GlossaryRoute: typeof GlossaryRoute
   LearnRoute: typeof LearnRoute
   LiveRoute: typeof LiveRoute
 }
@@ -102,6 +119,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof BenchmarksRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/glossary': {
+      id: '/glossary'
+      path: '/glossary'
+      fullPath: '/glossary'
+      preLoaderRoute: typeof GlossaryRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/learn': {
       id: '/learn'
       path: '/learn'
@@ -123,6 +147,7 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AdvisorRoute: AdvisorRoute,
   BenchmarksRoute: BenchmarksRoute,
+  GlossaryRoute: GlossaryRoute,
   LearnRoute: LearnRoute,
   LiveRoute: LiveRoute,
 }

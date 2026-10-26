@@ -1,6 +1,9 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useState } from "react";
 import { Bar, BarChart, CartesianGrid, Legend, ResponsiveContainer, Tooltip, XAxis, YAxis, Radar, RadarChart, PolarGrid, PolarAngleAxis } from "recharts";
+import { glossaryFor } from "@/lib/glossary";
+import { BetterBadge } from "@/components/GlossaryBits";
+import { Link } from "@tanstack/react-router";
 import { PREDICTORS, PRED_INFO, ROWS, TRACES, TRACE_INFO, get, qualityScore, bestFor, type Row } from "@/lib/bp-data";
 
 export const Route = createFileRoute("/benchmarks")({
@@ -54,6 +57,20 @@ function Bench() {
           <button key={p.key} onClick={() => setParam(p)} className={param.key === p.key ? "chip chip-active" : "chip"}>{p.label}</button>
         ))}
       </div>
+
+      {(() => {
+        const g = glossaryFor(param.label);
+        return g ? (
+          <div className="panel mt-4 flex flex-wrap items-center gap-4 p-5">
+            <div className="flex-1">
+              <p className="font-mono text-xs uppercase text-primary">What is “{param.label}”?</p>
+              <p className="mt-1">{g.plain} <span className="text-muted-foreground">≈ {g.analogy}</span></p>
+            </div>
+            <BetterBadge better={g.better} />
+            <Link to="/glossary" className="font-mono text-xs text-primary underline">All terms →</Link>
+          </div>
+        ) : null;
+      })()}
 
       <div className="mt-6 grid gap-6 lg:grid-cols-[2fr_1fr]">
         <div className="panel h-[400px] p-4">

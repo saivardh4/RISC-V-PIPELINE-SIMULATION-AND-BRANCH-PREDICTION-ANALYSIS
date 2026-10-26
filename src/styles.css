@@ -129,3 +129,12 @@
   font-family: var(--font-mono); font-size: 0.85rem;
   &:hover { border-color: var(--primary); }
 }
+
+@utility orb {
+  background: radial-gradient(circle, color-mix(in oklab, var(--primary) 35%, transparent), transparent 65%);
+  filter: blur(40px);
+  animation: orb-float 8s ease-in-out infinite;
+}
+@utility marquee { animation: marquee 40s linear infinite; }
+@keyframes orb-float { 0%,100% { transform: translate(0,0); } 50% { transform: translate(-60px,40px); } }
+@keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }

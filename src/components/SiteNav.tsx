@@ -7,6 +7,7 @@ const links = [
   { to: "/live", label: "Live Telemetry" },
   { to: "/benchmarks", label: "Benchmarks" },
   { to: "/learn", label: "How it works" },
+  { to: "/glossary", label: "Glossary" },
 ] as const;
 
 export function SiteNav() {
