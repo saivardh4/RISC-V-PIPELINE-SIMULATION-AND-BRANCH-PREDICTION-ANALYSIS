@@ -28,7 +28,7 @@ function Advisor() {
   const [query, setQuery] = useState<string | null>(null);
   const [budget, setBudget] = useState([100]);
 
-  const rec = useMemo(() => (query === null ? null : recommend(classifyProgram(query), budget[0] / 100)), [query, budget]);
+  const rec = useMemo(() => (query === null ? null : recommend(classifyProgram(query), (budget[0] ?? 100) / 100)), [query, budget]);
   const top = rec?.ranking[0];
 
   return (

@@ -29,7 +29,7 @@ const PARAMS: { key: keyof Row; label: string; pct?: boolean }[] = [
 ];
 
 function Bench() {
-  const [param, setParam] = useState(PARAMS[0]);
+  const [param, setParam] = useState(PARAMS[0]!);
   const chart = TRACES.map((t) => {
     const o: Record<string, number | string> = { trace: TRACE_INFO[t].name };
     for (const p of PREDICTORS) {
