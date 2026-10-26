@@ -71,7 +71,7 @@ function Live() {
             <Radio className={`h-3 w-3 ${running ? "animate-pulse" : ""}`} /> {running ? "Streaming" : "Paused"} · tick {tick.current}
           </p>
           <h1 className="mt-3 font-display text-4xl font-bold">Live predictor telemetry</h1>
-          <p className="mt-2 max-w-xl text-sm text-muted-foreground">Replays the simulation as branches resolve — dynamic predictors warm up, then converge to their measured values.</p>
+          <p className="mt-2 max-w-xl text-sm text-muted-foreground">New to this? Higher accuracy, IPC and quality are good; fewer flush bubbles is good. Replays the simulation as branches resolve — dynamic predictors warm up, then converge to their measured values.</p>
         </div>
         <button onClick={() => setRunning((r) => !r)} className="btn-ghost">
           {running ? <Pause className="h-4 w-4" /> : <Play className="h-4 w-4" />} {running ? "Pause" : "Resume"}
